@@ -6,6 +6,11 @@ name: Build fork artifacts
 
 on:
   workflow_dispatch:
+  # GitHub only dispatches workflows it has registered, which a run of this
+  # file on a non-default branch does. Editing this file also rebuilds.
+  push:
+    branches: [feat/remote-delegate-worktree]
+    paths: [.github/workflows/build-fork.yml]
 
 permissions:
   # The Windows build reads this run's artifact list to wait for the Linux CLI archive.
